@@ -1,15 +1,151 @@
-{
-  "name": "gempundit-support-os",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
-  },
-  "dependencies": {
-    "next": "16.3.0",
-    "react": "19.2.0",
-    "react-dom": "19.2.0"
-  }
+"use client";
+
+import { useState } from "react";
+
+const tabs = [
+  "Dashboard",
+  "Agents",
+  "SLA & Cases",
+  "Reviews",
+  "Refunds",
+  "Escalations",
+  "Retention",
+  "Lead Qualification",
+  "Audits",
+];
+
+const metrics = [
+  { label: "Open Cases", value: "42", note: "8 need attention" },
+  { label: "SLA at Risk", value: "7", note: "3 high priority" },
+  { label: "Pending Emails", value: "18", note: "5 over 2 hours" },
+  { label: "Refunds", value: "6", note: "2 need approval" },
+];
+
+export default function Home() {
+  const [activeTab, setActiveTab] = useState("Dashboard");
+
+  return (
+    <main className="app">
+      <header className="header">
+        <div>
+          <div className="brand">Gempundit</div>
+          <div className="subtitle">Support OS</div>
+        </div>
+
+        <div className="status">
+          <span className="statusDot"></span>
+          Operations Live
+        </div>
+      </header>
+
+      <nav className="nav">
+        {tabs.map((tab) => (
+          <button
+            key={tab}
+            className={activeTab === tab ? "navButton active" : "navButton"}
+            onClick={() => setActiveTab(tab)}
+          >
+            {tab}
+          </button>
+        ))}
+      </nav>
+
+      <section className="content">
+        <div className="pageTitle">
+          <div>
+            <h1>{activeTab}</h1>
+            <p>Customer Support Operations</p>
+          </div>
+
+          <div className="date">
+            Today
+          </div>
+        </div>
+
+        {activeTab === "Dashboard" && (
+          <>
+            <section className="metrics">
+              {metrics.map((metric) => (
+                <div className="metricCard" key={metric.label}>
+                  <p>{metric.label}</p>
+                  <h2>{metric.value}</h2>
+                  <span>{metric.note}</span>
+                </div>
+              ))}
+            </section>
+
+            <section className="grid">
+              <div className="card">
+                <div className="cardHeader">
+                  <h3>Priority Queue</h3>
+                  <span>View all</span>
+                </div>
+
+                <div className="queueItem">
+                  <div>
+                    <strong>SLA Breach Risk</strong>
+                    <p>Cases approaching SLA</p>
+                  </div>
+                  <b className="danger">7</b>
+                </div>
+
+                <div className="queueItem">
+                  <div>
+                    <strong>Pending Customer Emails</strong>
+                    <p>Awaiting agent response</p>
+                  </div>
+                  <b className="warning">18</b>
+                </div>
+
+                <div className="queueItem">
+                  <div>
+                    <strong>Refund Approvals</strong>
+                    <p>Requires manager review</p>
+                  </div>
+                  <b>6</b>
+                </div>
+              </div>
+
+              <div className="card">
+                <div className="cardHeader">
+                  <h3>Team Snapshot</h3>
+                  <span>Today</span>
+                </div>
+
+                <div className="teamRow">
+                  <span>Agents Online</span>
+                  <strong>5 / 6</strong>
+                </div>
+
+                <div className="teamRow">
+                  <span>Reviews Completed</span>
+                  <strong>24</strong>
+                </div>
+
+                <div className="teamRow">
+                  <span>Escalations</span>
+                  <strong>3</strong>
+                </div>
+
+                <div className="teamRow">
+                  <span>Retention Attempts</span>
+                  <strong>11</strong>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
+
+        {activeTab !== "Dashboard" && (
+          <div className="emptyState">
+            <h2>{activeTab}</h2>
+            <p>
+              This module is ready to be built. We will add the actual
+              functionality step by step.
+            </p>
+          </div>
+        )}
+      </section>
+    </main>
+  );
 }
